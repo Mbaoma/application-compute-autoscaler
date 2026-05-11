@@ -1,0 +1,16 @@
+[Unit]
+Description=Aether Savannah CPU Watchdog
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/aether-watchdog
+ExecStart=/usr/bin/python3 /usr/local/bin/aether_watchdog.py --pidfile ${PIDFILE}
+Restart=always
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
